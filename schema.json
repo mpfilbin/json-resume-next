@@ -1,0 +1,484 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JSON Resume Schema with Memberships",
+  "type": "object",
+  "required": ["basics"],
+  "properties": {
+    "basics": {
+      "type": "object",
+      "required": ["name", "email"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name"
+        },
+        "label": {
+          "type": "string",
+          "description": "Job title or professional label"
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to profile picture"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Personal website URL"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Professional summary or objective"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string",
+              "description": "Street address"
+            },
+            "postalCode": {
+              "type": "string",
+              "description": "Postal/ZIP code"
+            },
+            "city": {
+              "type": "string",
+              "description": "City"
+            },
+            "countryCode": {
+              "type": "string",
+              "description": "Two-letter country code (ISO 3166-1 alpha-2)"
+            },
+            "region": {
+              "type": "string",
+              "description": "State, province, or region"
+            }
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "description": "Social media and professional profiles",
+          "items": {
+            "type": "object",
+            "properties": {
+              "network": {
+                "type": "string",
+                "description": "Social network name (e.g., LinkedIn, GitHub, Twitter)"
+              },
+              "username": {
+                "type": "string",
+                "description": "Username on the network"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL to profile"
+              }
+            }
+          }
+        }
+      }
+    },
+    "work": {
+      "type": "array",
+      "description": "Work experience",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Company or organization name"
+          },
+          "position": {
+            "type": "string",
+            "description": "Job title"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Company website URL"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Start date in ISO format (YYYY-MM-DD or YYYY-MM)"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "End date in ISO format (YYYY-MM-DD or YYYY-MM), omit if current position"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief description of the role"
+          },
+          "highlights": {
+            "type": "array",
+            "description": "Key achievements and responsibilities",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "volunteer": {
+      "type": "array",
+      "description": "Volunteer experience",
+      "items": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "description": "Organization name"
+          },
+          "position": {
+            "type": "string",
+            "description": "Volunteer role/title"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Organization website URL"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Start date in ISO format"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "End date in ISO format"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief description of volunteer work"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "description": "Educational background",
+      "items": {
+        "type": "object",
+        "properties": {
+          "institution": {
+            "type": "string",
+            "description": "School or university name"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Institution website URL"
+          },
+          "area": {
+            "type": "string",
+            "description": "Field of study or major"
+          },
+          "studyType": {
+            "type": "string",
+            "description": "Degree type (e.g., Bachelor, Master, PhD)"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Start date in ISO format"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "End date in ISO format"
+          },
+          "score": {
+            "type": "string",
+            "description": "GPA or grade (e.g., '3.8', 'First Class Honours')"
+          },
+          "courses": {
+            "type": "array",
+            "description": "Notable courses taken",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "awards": {
+      "type": "array",
+      "description": "Awards and honors",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Award name"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Date received in ISO format"
+          },
+          "awarder": {
+            "type": "string",
+            "description": "Organization that granted the award"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief description of the award"
+          }
+        }
+      }
+    },
+    "certificates": {
+      "type": "array",
+      "description": "Professional certifications",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Certificate name"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Date obtained in ISO format"
+          },
+          "issuer": {
+            "type": "string",
+            "description": "Issuing organization"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to certificate or verification page"
+          }
+        }
+      }
+    },
+    "publications": {
+      "type": "array",
+      "description": "Published works",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Publication title"
+          },
+          "publisher": {
+            "type": "string",
+            "description": "Publisher name"
+          },
+          "releaseDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Publication date in ISO format"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to publication"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief description or abstract"
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Skills and competencies",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Skill category or name"
+          },
+          "level": {
+            "type": "string",
+            "description": "Proficiency level (e.g., Beginner, Intermediate, Expert, Master)"
+          },
+          "keywords": {
+            "type": "array",
+            "description": "List of specific skills in this category",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "description": "Languages spoken",
+      "items": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "Language name"
+          },
+          "fluency": {
+            "type": "string",
+            "description": "Proficiency level (e.g., Native, Fluent, Professional, Conversational)"
+          }
+        }
+      }
+    },
+    "interests": {
+      "type": "array",
+      "description": "Personal interests and hobbies",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Interest or hobby name"
+          },
+          "keywords": {
+            "type": "array",
+            "description": "Related keywords or specific activities",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "description": "Professional references",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Reference's full name"
+          },
+          "reference": {
+            "type": "string",
+            "description": "Reference statement or contact information"
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "description": "Personal or professional projects",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Brief project description"
+          },
+          "highlights": {
+            "type": "array",
+            "description": "Key achievements or features",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "description": "Technologies or skills used",
+            "items": {
+              "type": "string"
+            }
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Start date in ISO format"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "End date in ISO format"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Project URL or repository"
+          },
+          "roles": {
+            "type": "array",
+            "description": "Roles held in the project",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entity": {
+            "type": "string",
+            "description": "Organization or entity associated with the project"
+          },
+          "type": {
+            "type": "string",
+            "description": "Project type (e.g., application, library, website)"
+          }
+        }
+      }
+    },
+    "memberships": {
+      "type": "array",
+      "description": "Professional organization memberships",
+      "items": {
+        "type": "object",
+        "required": ["organization"],
+        "properties": {
+          "organization": {
+            "type": "string",
+            "description": "Full name of the professional organization or trade group"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to organization's website"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Brief description of what the organization does and its purpose"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Membership start date in ISO format (YYYY-MM-DD or YYYY-MM)"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "Membership end date in ISO format (omit if current member)"
+          },
+          "affiliationType": {
+            "type": "string",
+            "description": "Type of membership or affiliation (e.g., Professional Member, Associate Member, Fellow, Board Member, Volunteer, Student Member)"
+          }
+        }
+      }
+    }
+  }
+}
